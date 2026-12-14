@@ -1,0 +1,268 @@
+{
+  "request": "Engineer in Texas, USA",
+  "clarifying_questions_asked": [
+    {
+      "field": "role",
+      "question": "What specific job title is this for, or what will they spend most of their time doing?",
+      "answer": "Build scalable backend APIs and distributed data pipelines in Python"
+    }
+  ],
+  "profile": {
+    "requested_title": "Backend Engineer",
+    "primary_responsibility": "Build scalable backend APIs and distributed data pipelines in Python",
+    "search_geography": "Texas, USA",
+    "seniority": "Senior",
+    "work_setup": "remote",
+    "work_setup_importance": "preferred",
+    "must_have_skills": [
+      "Python",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "AWS"
+    ],
+    "reporting_currency": "USD"
+  },
+  "search_plan": {
+    "primary_title": "Backend Engineer",
+    "similar_titles": [
+      "Senior Python Engineer",
+      "Backend Software Engineer",
+      "Data Pipeline Engineer",
+      "API Developer"
+    ],
+    "relevance_criteria": [
+      "Builds scalable backend APIs and web services",
+      "Designs and implements distributed data pipelines",
+      "Uses Python as the primary programming language",
+      "Writes and optimizes database queries using SQL"
+    ],
+    "original_scope": {
+      "geography": "Texas, USA",
+      "date_window_days": 30
+    },
+    "scope": {
+      "geography": "Texas, USA",
+      "date_window_days": 30
+    },
+    "constraints": {
+      "seniority": "Senior",
+      "work_setup": "remote",
+      "work_setup_importance": "preferred",
+      "must_have_skills": [
+        "Python",
+        "SQL"
+      ],
+      "preferred_skills": [
+        "AWS"
+      ]
+    },
+    "target_postings": 12,
+    "max_broadening_attempts": 2,
+    "allowed_broadening": [
+      "similar_titles",
+      "date_window"
+    ]
+  },
+  "planner_model": "gemini-3.5-flash-lite",
+  "job_search_summary": {
+    "stop_reason": "page_budget",
+    "pages_fetched": 3,
+    "rounds": [
+      {
+        "dimension": "initial",
+        "title": "Backend Engineer",
+        "days": 30
+      }
+    ],
+    "counts": {
+      "clear": 0,
+      "possible": 16,
+      "unrelated": 14
+    },
+    "notes": [
+      "One page could not be classified. Its unverified postings are marked possible. The configured Gemini models are unavailable or have reached their quota.",
+      "Relevance could not be verified for 1 posting(s) on this page."
+    ]
+  },
+  "market_analysis_summary": {
+    "status": "ready",
+    "coverage": {
+      "clear_count": 0,
+      "possible_count": 16,
+      "excluded_count": 14,
+      "total_analyzed": 16,
+      "batch_count": 2,
+      "clear_posting_ids": [],
+      "possible_posting_ids": [
+        "VzI0RE5vTEN2UUpPaWlLNkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbFZmYmw5QmJWTk9OVUUxV1VjdFpYSmlUa2cyYVZCamJETk5lVkkyZWtsdGJWZ3pXV00yYWxWMlpHRklOazFmTW04emR5MDBXVEJpYzBWeVkxQk1TblZPVVZVNFVsZHpTV1ZxYTBWSUxVeFplR3d4YXpWNk5YTXhWVnBZUVVvd01HZ3pSMHgwY0hsc2VqVXRjM2xPZFVSRmVsOU9ZVkZSUm1GVVRFaGZVMnN0VDFkSmFVVVNGelpDT0dkaExWTmZSVXB1U25KMVJWQTFOMlZwZDBGM0dpSkJTRTR3UlRkSFVsOU5YMEYyY2xJd1ZVRm9URlJyTlhOVGRtMWxaMGQyUTJWbjoxMGZhZTUzZA",
+        "VHpOVjdMcFlQUkd4MjRheEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVGRmVlZCZllVeFVjRGhHUVRWb01rbzJSR1pST1cxdFMwVXhTblZMUmxveFYyMUJZWFJwVVcxQ09IcENRMDVoVFVSMlR6SnlhV0pUVm1oTVRGZDBTbVpLUVRsbmQzaFVlV3RtUWtkbU4xbGhabmxCZFdVNWFWUnBOV2RuWjBWTmVWTmtWbTlaWkY5VFpFMVhaSGQyVmtjemFVRk5VVXh5YUdGMU1sRk5WakJNY3pkcWRGSVNGelpDT0dkaExWTmZSVXB1U25KMVJWQTFOMlZwZDBGM0dpSkJTRTR3UlRkSFkwSkVVbWRqV0ZCcWVrUTNVa1ozVlhSMFZqQlNlRVpmUkRGbjo0YzdhMWU4MQ",
+        "S1RWbkFCaGdNQ0p6enk3eEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVEUwVTJWRmVVVkpla3RRVldKd2QwSk1TbkJzZFZKeGFWTmtUVFpSUzFkdGJHdG5jRE54YkV4RVYwNXpjRVJzZVc1bGJsQTFWMlJoVEdwbVdtbGpaRWN0YTJGSlNXdDZlRFpzYWxVeVUxQklkR3BpVjBremRXRnBXVTUyUmxoc1NrMDVOM2xFT1hkQlFraFNObTh3YUdreFduWjVOa2x4Y0ZOVVFtbGplVll6VkZWaWRVRVNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkR016ZExPRVJQUjBSUk9VOTBSalZCWkVWVWFVWTVMVFZsTmpGUjozNWYyZTZkZg",
+        "VVVLS05lYTNRaEJXcHVzbkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVWxmZDNSVmNVODFWM3BrV0ZWeWRYWlFja0pLWTBSbE0yeFJRVFZSZVhkc01GWnljelV4UWtaUVdIbFhaVE5qWDNaaWNHaEllbWxaZUhwa1NuWlJhV3MxV2tzMlJtaGxWR2xZVW5ORFFtVlBla1Z2TURWNGRuVlVWRUk1TUhSVlZXUnJkVWRvTkVnd1RXTm1OSEl4TmtjMVVHaExMVzl3YTNwNVZ6bHllRWxVV1U1S2VrOFNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkSWNXdE1SVGxDZGxKV09GTkVPRnBSUzFKWVZYSlZaVEpTTFRWQjo2NmVjNGM4MA",
+        "M3dUZUhwLTlQNlgyRWZKT0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVWQzYVdvM2EyZENZblJvUm5sMWNGVkdkVlJRYVZob1UwUjBabEpuUWxjdFV6WkNPRTkyVmtwT1pVTm9WMGN0TTJWcE5sRm5PVEZqTkZweVkwMDBibTVZWVcxNGNuQnBhMlkxYUVGVVRVOTBOREJCUm1sV00zVkdUbmxhUkVaeE0xRnNkazV5VG5WMmFrUk5lbTVzTlhGTVptUTJTMVZFV1ZBeU5Vc3dlVFZuWlU1a1lqa1NGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkSFoxTlZVRFk1V25CRGVtNHdiek0zY1ZSM2JWSjRiazlpZEdsQjplMWVhZjY4Zg",
+        "aDNBaU1SOVNBTzRZZzJNSkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZa05LZFdkU01scEtXVTVoYjBJMU5qbHhUbXRZV0d4MmRqVTBUMGsyTkVSRk4xYzBkWE00VmsxVGQzSnlUMjF6ZUROUmFVRjBSWE5mYkRGRGFWVnRUWFJsWWtVMmNqRmhia2xUYjNWWVlYWTVaVkJuY0hjMFYzRmxZVFZNYW1oeWJrTk9XakZvUkU1MVRISlRSSHBxYWxWbk1uWjJjMjVaUlV4MmVGUmhUMmRFYTA1Sk9DMFNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkSFlYaGhOM1J5WVc1TGJXeG1OSFV3YzBWeVIwRmZWMVU1YWpSQjo2NThmZDBiZQ",
+        "YVBzbTdNaWR5RUVaREdyNEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVFp1UjFseU56QnROMmRCUldGU1lXNVBkMU56VFdwdExVSnFjVlpxV0dSVWVXRmxObFJFWm00dE1qRkRVWEUwVDFsWlpDMWtRek5qVDJwRVpsSXRSblZOWVVKNVdqQlhWRGxpV0dFMk5qbGZSemxZTFhkSllWaFdiRTlSV2t4NFV5MXBRV3RhY1Y5bVFtZFBVSEJ6YkdjMVJUQlNTSEowZFhoMVYydHJWbEpXZGxreVpXd1NGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkRkxVTjZNMDFTZURSQlJXWnZYM1JtY0RJMExUaHdjMnhtWmpsbjplNjNlZGNmOQ",
+        "eURRNnVjSlhycGR4ZElCckFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbnBYZDB0SmRGZGtOMk54TVhWSVZ6Sk9jR1JIV2tGcGRUaEJNWGRFZDFjMlp6UmxUekExU1U1aWJuSTBSSFJqUkdkWmMzYzFUVlUyT0hvMVRsWlZPVFIxYjJKWUxVWnVhWHBOYzFZMmRHaGlkVjh0TURSb1ltTjBiSEkwTWpSRVlUZElUa1pRTURCSk5sZGlaVlkyWm1wbU5tSlRWRXN4UkZGUFUyUnlUV2xsTUhoMlZ5MFNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkRmNXWkRibmRVVGxKU1preEtXV04wYURNeU1XNUtRMjVJY1d4bjozMzc3ZWNkYw",
+        "NzNpU1V3Tk5uLWE5Z3l1YUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXV1ZPVWtSRFJHSlRhMUl0YzB4QlZrdEpYME4wVG5CQ05rOUZNMnRqY1dnNVYySlJUVmt6YzFocU9IQktWMGw2YkU5a09XNXFhVGxDVW5FeFpuZG1RMEZ0ZEZCSVNXTmtkMnRZV25CcFkydGlNMFZDUlU5TVgzWlJkRmd5VEU5RWNpMHpUMUUyY2xNeVdFc3hNVjk2U1Y5UU5GY3RZVVE0Tlc5WU9VWTRZME53UW1obWFHMFNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkSVpWcGxaV1psTVdreVRVVlJVRmcwWlhoalZFUkdRa00xU0hOQjpiNTlkYjM5OQ",
+        "TC1RVDJuWTl5V05FSEtVUUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXWFZKWTNOdldVaDNXSGQyWVdSZk0zUTRhbVIzU2t0MVJtRXpZbmx1UlVGV1dUTmtWVE5STlZaVVN6UXpNSHBCY1ZoRmRqa3dPRGxRT0VaTmJESm5kMloxZEdkVVpVZ3RRV1F0WWxkVlp5MXJOa0pxUjAwNE0xWk1TazFSVUhCS1gyZHlNMnh5YVVreE1XbHNSVnAzWlZwcGVXYzNjMVZmTnpGSVFqbHFNSFpvYWpKWFJHUVNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkRlYxVlVhRzlVWTBOc1NuVklUbG90VjB0S2FEaExkalJtWlRsUjpmMDM5NjMzMg",
+        "MTNDbXNhcU1VbWFxVUZpZUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVXc1Wkd4U1Z6Sk1TR3BvWkZkU1EwWlZUa0ZoYTBkcVJWRnpRbEY2UjFOWk0zVlBOSHBLZVRoNU9XeFNSakJKVDFSVGRXUlZiMVp0YjFwUmJGQldaWGxoYVVKUk1YbDNSM0JQV1hNNFdraG9la3BuV20xd1FscEdlWEUwWVVvemNua3lTRU13V1RSZk5HdzVkVVZQTmpWR2NISXpUMmd3TFRKT2MwSnlVbVZvT1ZGNU5WQVNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkSWRrbExWRkp5Y0dwUWNYVkxTR2hNVG1zMFFuUlNPRVZUZGxGQjpiZGYwOTkyOQ",
+        "X0U1UmZURExPXzZ0YVphQkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVWN6VkRWemVraEtVa28xUzNwNFoxcHpNVEZQWlhNeFRXMVVhbVZMUTBGemVWUmxNakpUUkRNNVVIWnNRbHBKZHpVNU5VWlBXV1EyTmtGdlVtNVRiREJxY0cwMVZqVmpiSHBDTVZGUlVrRlJSRVI2TlVoS1VVSjRORVJDYlUxU1ZDMXNjekl0ZFZSME1VSTNkbU5WWjNOek0yNXdUVzlQU0Vock1sVklWVUowTW5GVWVtc1NGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkSWJ6SlVlaTFOWVRSemVWaHNZa3d6TnpFNGFESnJjRzk2TFhCbjoxZWE3YWE3ZA",
+        "MzhOaUFIX2dKSTViZWdkR0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVmMyUmtoak1WOUlWbVZmY1RWNU5XWkZRbVl6YUZCM01uTjJWV0ZpYzFkR1FteGtOSFo2WW10bk9VRnZTMkphYjB0T1RGRlJObGg0YzJ0bGFHUkdaa0U0Y2tSR2FYaG9aWFUyUzNKbVJqUkdZM0IzVEhnemVWUktjMUJxZDJZdFpWSlpZVkJzY1ZGd1NHRjVWblJRTlhwR1JXRjJiVnBMWjJ0R1ZtODVia0ZTVUVaV1pYWVNGME5UUVdkaE5IVnVUR1JIVVd0a1ZWQm9jelpmTWtFMEdpSkJTRTR3UlRkRlUwNDVibTFoU1VjeFN6bERSVXd5WDFrMk1GbHZVelJyTTNsMzozZDgyMjdiNA",
+        "TlJKd29jUDN1UWFKM19EZUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZV0ZQZEhCeGNrNUJkME4xYWtVMldHRldOVGgzYm5Zd01qaEpWMHhQTmxSaVNXVlRhMnBEWm05SU1GWTJhV2M0VVRSUk9XUlBORkZzYWpVM1FWTlZObXRSU0dSWWVrRkVPSEZGVnpOMmFVUTBTR0ZrVmt0M2IwZG1NM2cxYjNOVFVFUnpaM1ZKUVhkaVgyOUxOMU5CYnpaSFIxbHljV1ZYYnpOM2FsZzNVVm95ZFdKQ1ltb1NGME5UUVdkaE5IVnVUR1JIVVd0a1ZWQm9jelpmTWtFMEdpSkJTRTR3UlRkSVMyY3lhM0Z2U25GeExWZHdkM1ZVZFRsU2NYaElWbTlXU0dOMzowYmM2NWJlYQ",
+        "M2NFRVozUUEwRUtqWFFLdEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXV0Z3ZVc5T2MzZE9WR2x1VFRCV2JGSXlaV0ZzVDFaVExURnNiMnN5WVZkRlJuUnhaVFpXUkhWSk9FaFpheTFwVmpSWlNFeE1aVEJuVjBWWWEwSTJRakJRY1hWdlltOU9ZeTFEZUVWWFRscFFabGszYlZsaVkzWTVNVzlaWDFCUlVrdGpOVFZQUVUwMlR5MUpNRmhLWkRkVU5HdzBORlU1V0dVd09URmxaRjlqVlVWNFZYY1NGME5UUVdkaE5IVnVUR1JIVVd0a1ZWQm9jelpmTWtFMEdpSkJTRTR3UlRkSWEzZDVkR1pXWlZkaWFqWjFZMVZpUnpGV05XaFFlWFZvVkdKUjo4MjIxMTEzYw",
+        "WWozUWYySFFqcDM0elI1RUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZazF4Umt0dkxWcHBMVVpaYVc1T01WQnhkMDV1V25GTmFVVnliRTlzUW1GR2JYaE1UMGhSZEZSUldYaDNRelZGVGpWQmFrcEJSRmRyT0VkT1NuRnpjbWg0ZEY5WFJWTXRkQzFwUVZaTFEyUjBjak53TUhVM1dYWlNSVGh2ZDNoclpqVmpiRGRUTFdzNGNqYzJaMGt0Umw5ZmRsRnpOVlUwVkdsc2NpMWFTa1ExWkdJeGFXd1NGME5UUVdkaE5IVnVUR1JIVVd0a1ZWQm9jelpmTWtFMEdpSkJTRTR3UlRkSFEyeE5UbFIyY0MxRlUybEZTa3BvWlZaa09WcHBWMng2WkZsUjozZTRmZTliZA"
+      ]
+    },
+    "demand": {
+      "total_matching": 0,
+      "possible_matching": 16,
+      "unique_employers": 0,
+      "known_date_count": 0,
+      "recent_7d_count": 0,
+      "recent_7d_posting_ids": [],
+      "recent_14d_count": 0,
+      "recent_14d_posting_ids": [],
+      "remote_count": 0,
+      "remote_posting_ids": [],
+      "top_employers": []
+    },
+    "compensation": {
+      "currency": "USD",
+      "period": "year",
+      "sample_size": 0,
+      "disclosed_count": 0,
+      "disclosed_rate": 0.0,
+      "disclosed_posting_ids": [],
+      "comparable_count": 0,
+      "comparable_posting_ids": [],
+      "unclear_period_count": 0,
+      "unclear_period_posting_ids": [],
+      "unconverted_currency_posting_ids": [],
+      "median": null,
+      "p25": null,
+      "p75": null,
+      "min_midpoint": null,
+      "max_midpoint": null,
+      "possible_disclosed_count": 2,
+      "possible_comparable_count": 2,
+      "possible_median": 216450.0
+    },
+    "top_skills": [
+      {
+        "skill": "AWS",
+        "count": 0,
+        "share": 0.0,
+        "required_count": 0,
+        "preferred_count": 0,
+        "unspecified_count": 0,
+        "posting_ids": [],
+        "possible_count": 3,
+        "possible_posting_ids": [
+          "eURRNnVjSlhycGR4ZElCckFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbnBYZDB0SmRGZGtOMk54TVhWSVZ6Sk9jR1JIV2tGcGRUaEJNWGRFZDFjMlp6UmxUekExU1U1aWJuSTBSSFJqUkdkWmMzYzFUVlUyT0hvMVRsWlZPVFIxYjJKWUxVWnVhWHBOYzFZMmRHaGlkVjh0TURSb1ltTjBiSEkwTWpSRVlUZElUa1pRTURCSk5sZGlaVlkyWm1wbU5tSlRWRXN4UkZGUFUyUnlUV2xsTUhoMlZ5MFNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkRmNXWkRibmRVVGxKU1preEtXV04wYURNeU1XNUtRMjVJY1d4bjozMzc3ZWNkYw",
+          "MzhOaUFIX2dKSTViZWdkR0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVmMyUmtoak1WOUlWbVZmY1RWNU5XWkZRbVl6YUZCM01uTjJWV0ZpYzFkR1FteGtOSFo2WW10bk9VRnZTMkphYjB0T1RGRlJObGg0YzJ0bGFHUkdaa0U0Y2tSR2FYaG9aWFUyUzNKbVJqUkdZM0IzVEhnemVWUktjMUJxZDJZdFpWSlpZVkJzY1ZGd1NHRjVWblJRTlhwR1JXRjJiVnBMWjJ0R1ZtODVia0ZTVUVaV1pYWVNGME5UUVdkaE5IVnVUR1JIVVd0a1ZWQm9jelpmTWtFMEdpSkJTRTR3UlRkRlUwNDVibTFoU1VjeFN6bERSVXd5WDFrMk1GbHZVelJyTTNsMzozZDgyMjdiNA",
+          "TlJKd29jUDN1UWFKM19EZUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZV0ZQZEhCeGNrNUJkME4xYWtVMldHRldOVGgzYm5Zd01qaEpWMHhQTmxSaVNXVlRhMnBEWm05SU1GWTJhV2M0VVRSUk9XUlBORkZzYWpVM1FWTlZObXRSU0dSWWVrRkVPSEZGVnpOMmFVUTBTR0ZrVmt0M2IwZG1NM2cxYjNOVFVFUnpaM1ZKUVhkaVgyOUxOMU5CYnpaSFIxbHljV1ZYYnpOM2FsZzNVVm95ZFdKQ1ltb1NGME5UUVdkaE5IVnVUR1JIVVd0a1ZWQm9jelpmTWtFMEdpSkJTRTR3UlRkSVMyY3lhM0Z2U25GeExWZHdkM1ZVZFRsU2NYaElWbTlXU0dOMzowYmM2NWJlYQ"
+        ]
+      },
+      {
+        "skill": "Python",
+        "count": 0,
+        "share": 0.0,
+        "required_count": 0,
+        "preferred_count": 0,
+        "unspecified_count": 0,
+        "posting_ids": [],
+        "possible_count": 3,
+        "possible_posting_ids": [
+          "aDNBaU1SOVNBTzRZZzJNSkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZa05LZFdkU01scEtXVTVoYjBJMU5qbHhUbXRZV0d4MmRqVTBUMGsyTkVSRk4xYzBkWE00VmsxVGQzSnlUMjF6ZUROUmFVRjBSWE5mYkRGRGFWVnRUWFJsWWtVMmNqRmhia2xUYjNWWVlYWTVaVkJuY0hjMFYzRmxZVFZNYW1oeWJrTk9XakZvUkU1MVRISlRSSHBxYWxWbk1uWjJjMjVaUlV4MmVGUmhUMmRFYTA1Sk9DMFNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkSFlYaGhOM1J5WVc1TGJXeG1OSFV3YzBWeVIwRmZWMVU1YWpSQjo2NThmZDBiZQ",
+          "NzNpU1V3Tk5uLWE5Z3l1YUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXV1ZPVWtSRFJHSlRhMUl0YzB4QlZrdEpYME4wVG5CQ05rOUZNMnRqY1dnNVYySlJUVmt6YzFocU9IQktWMGw2YkU5a09XNXFhVGxDVW5FeFpuZG1RMEZ0ZEZCSVNXTmtkMnRZV25CcFkydGlNMFZDUlU5TVgzWlJkRmd5VEU5RWNpMHpUMUUyY2xNeVdFc3hNVjk2U1Y5UU5GY3RZVVE0Tlc5WU9VWTRZME53UW1obWFHMFNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkSVpWcGxaV1psTVdreVRVVlJVRmcwWlhoalZFUkdRa00xU0hOQjpiNTlkYjM5OQ",
+          "MTNDbXNhcU1VbWFxVUZpZUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVXc1Wkd4U1Z6Sk1TR3BvWkZkU1EwWlZUa0ZoYTBkcVJWRnpRbEY2UjFOWk0zVlBOSHBLZVRoNU9XeFNSakJKVDFSVGRXUlZiMVp0YjFwUmJGQldaWGxoYVVKUk1YbDNSM0JQV1hNNFdraG9la3BuV20xd1FscEdlWEUwWVVvemNua3lTRU13V1RSZk5HdzVkVVZQTmpWR2NISXpUMmd3TFRKT2MwSnlVbVZvT1ZGNU5WQVNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkSWRrbExWRkp5Y0dwUWNYVkxTR2hNVG1zMFFuUlNPRVZUZGxGQjpiZGYwOTkyOQ"
+        ]
+      },
+      {
+        "skill": "Async Python",
+        "count": 0,
+        "share": 0.0,
+        "required_count": 0,
+        "preferred_count": 0,
+        "unspecified_count": 0,
+        "posting_ids": [],
+        "possible_count": 2,
+        "possible_posting_ids": [
+          "VVVLS05lYTNRaEJXcHVzbkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVWxmZDNSVmNVODFWM3BrV0ZWeWRYWlFja0pLWTBSbE0yeFJRVFZSZVhkc01GWnljelV4UWtaUVdIbFhaVE5qWDNaaWNHaEllbWxaZUhwa1NuWlJhV3MxV2tzMlJtaGxWR2xZVW5ORFFtVlBla1Z2TURWNGRuVlVWRUk1TUhSVlZXUnJkVWRvTkVnd1RXTm1OSEl4TmtjMVVHaExMVzl3YTNwNVZ6bHllRWxVV1U1S2VrOFNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkSWNXdE1SVGxDZGxKV09GTkVPRnBSUzFKWVZYSlZaVEpTTFRWQjo2NmVjNGM4MA",
+          "YVBzbTdNaWR5RUVaREdyNEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVFp1UjFseU56QnROMmRCUldGU1lXNVBkMU56VFdwdExVSnFjVlpxV0dSVWVXRmxObFJFWm00dE1qRkRVWEUwVDFsWlpDMWtRek5qVDJwRVpsSXRSblZOWVVKNVdqQlhWRGxpV0dFMk5qbGZSemxZTFhkSllWaFdiRTlSV2t4NFV5MXBRV3RhY1Y5bVFtZFBVSEJ6YkdjMVJUQlNTSEowZFhoMVYydHJWbEpXZGxreVpXd1NGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkRkxVTjZNMDFTZURSQlJXWnZYM1JtY0RJMExUaHdjMnhtWmpsbjplNjNlZGNmOQ"
+        ]
+      },
+      {
+        "skill": "Microservices",
+        "count": 0,
+        "share": 0.0,
+        "required_count": 0,
+        "preferred_count": 0,
+        "unspecified_count": 0,
+        "posting_ids": [],
+        "possible_count": 2,
+        "possible_posting_ids": [
+          "M3dUZUhwLTlQNlgyRWZKT0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVWQzYVdvM2EyZENZblJvUm5sMWNGVkdkVlJRYVZob1UwUjBabEpuUWxjdFV6WkNPRTkyVmtwT1pVTm9WMGN0TTJWcE5sRm5PVEZqTkZweVkwMDBibTVZWVcxNGNuQnBhMlkxYUVGVVRVOTBOREJCUm1sV00zVkdUbmxhUkVaeE0xRnNkazV5VG5WMmFrUk5lbTVzTlhGTVptUTJTMVZFV1ZBeU5Vc3dlVFZuWlU1a1lqa1NGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkSFoxTlZVRFk1V25CRGVtNHdiek0zY1ZSM2JWSjRiazlpZEdsQjplMWVhZjY4Zg",
+          "MTNDbXNhcU1VbWFxVUZpZUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVXc1Wkd4U1Z6Sk1TR3BvWkZkU1EwWlZUa0ZoYTBkcVJWRnpRbEY2UjFOWk0zVlBOSHBLZVRoNU9XeFNSakJKVDFSVGRXUlZiMVp0YjFwUmJGQldaWGxoYVVKUk1YbDNSM0JQV1hNNFdraG9la3BuV20xd1FscEdlWEUwWVVvemNua3lTRU13V1RSZk5HdzVkVVZQTmpWR2NISXpUMmd3TFRKT2MwSnlVbVZvT1ZGNU5WQVNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkSWRrbExWRkp5Y0dwUWNYVkxTR2hNVG1zMFFuUlNPRVZUZGxGQjpiZGYwOTkyOQ"
+        ]
+      },
+      {
+        "skill": "AI/GenAI application development",
+        "count": 0,
+        "share": 0.0,
+        "required_count": 0,
+        "preferred_count": 0,
+        "unspecified_count": 0,
+        "posting_ids": [],
+        "possible_count": 1,
+        "possible_posting_ids": [
+          "NzNpU1V3Tk5uLWE5Z3l1YUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXV1ZPVWtSRFJHSlRhMUl0YzB4QlZrdEpYME4wVG5CQ05rOUZNMnRqY1dnNVYySlJUVmt6YzFocU9IQktWMGw2YkU5a09XNXFhVGxDVW5FeFpuZG1RMEZ0ZEZCSVNXTmtkMnRZV25CcFkydGlNMFZDUlU5TVgzWlJkRmd5VEU5RWNpMHpUMUUyY2xNeVdFc3hNVjk2U1Y5UU5GY3RZVVE0Tlc5WU9VWTRZME53UW1obWFHMFNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkSVpWcGxaV1psTVdreVRVVlJVRmcwWlhoalZFUkdRa00xU0hOQjpiNTlkYjM5OQ"
+        ]
+      },
+      {
+        "skill": "API frameworks",
+        "count": 0,
+        "share": 0.0,
+        "required_count": 0,
+        "preferred_count": 0,
+        "unspecified_count": 0,
+        "posting_ids": [],
+        "possible_count": 1,
+        "possible_posting_ids": [
+          "VVVLS05lYTNRaEJXcHVzbkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVWxmZDNSVmNVODFWM3BrV0ZWeWRYWlFja0pLWTBSbE0yeFJRVFZSZVhkc01GWnljelV4UWtaUVdIbFhaVE5qWDNaaWNHaEllbWxaZUhwa1NuWlJhV3MxV2tzMlJtaGxWR2xZVW5ORFFtVlBla1Z2TURWNGRuVlVWRUk1TUhSVlZXUnJkVWRvTkVnd1RXTm1OSEl4TmtjMVVHaExMVzl3YTNwNVZ6bHllRWxVV1U1S2VrOFNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkSWNXdE1SVGxDZGxKV09GTkVPRnBSUzFKWVZYSlZaVEpTTFRWQjo2NmVjNGM4MA"
+        ]
+      },
+      {
+        "skill": "Backend Engineering",
+        "count": 0,
+        "share": 0.0,
+        "required_count": 0,
+        "preferred_count": 0,
+        "unspecified_count": 0,
+        "posting_ids": [],
+        "possible_count": 1,
+        "possible_posting_ids": [
+          "VHpOVjdMcFlQUkd4MjRheEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVGRmVlZCZllVeFVjRGhHUVRWb01rbzJSR1pST1cxdFMwVXhTblZMUmxveFYyMUJZWFJwVVcxQ09IcENRMDVoVFVSMlR6SnlhV0pUVm1oTVRGZDBTbVpLUVRsbmQzaFVlV3RtUWtkbU4xbGhabmxCZFdVNWFWUnBOV2RuWjBWTmVWTmtWbTlaWkY5VFpFMVhaSGQyVmtjemFVRk5VVXh5YUdGMU1sRk5WakJNY3pkcWRGSVNGelpDT0dkaExWTmZSVXB1U25KMVJWQTFOMlZwZDBGM0dpSkJTRTR3UlRkSFkwSkVVbWRqV0ZCcWVrUTNVa1ozVlhSMFZqQlNlRVpmUkRGbjo0YzdhMWU4MQ"
+        ]
+      },
+      {
+        "skill": "C#",
+        "count": 0,
+        "share": 0.0,
+        "required_count": 0,
+        "preferred_count": 0,
+        "unspecified_count": 0,
+        "posting_ids": [],
+        "possible_count": 1,
+        "possible_posting_ids": [
+          "S1RWbkFCaGdNQ0p6enk3eEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVEUwVTJWRmVVVkpla3RRVldKd2QwSk1TbkJzZFZKeGFWTmtUVFpSUzFkdGJHdG5jRE54YkV4RVYwNXpjRVJzZVc1bGJsQTFWMlJoVEdwbVdtbGpaRWN0YTJGSlNXdDZlRFpzYWxVeVUxQklkR3BpVjBremRXRnBXVTUyUmxoc1NrMDVOM2xFT1hkQlFraFNObTh3YUdreFduWjVOa2x4Y0ZOVVFtbGplVll6VkZWaWRVRVNGMTk0T0dkaE9FaExTa2xwWXpGelVWQTRjbkZCT0ZFMEdpSkJTRTR3UlRkR016ZExPRVJQUjBSUk9VOTBSalZCWkVWVWFVWTVMVFZsTmpGUjozNWYyZTZkZg"
+        ]
+      }
+    ],
+    "limitations": [
+      "Collection stopped early (page_budget) with 0 clear and 16 possible matches.",
+      "No clear matches were verified; 16 lower-confidence possible matches are tracked separately.",
+      "Excluded 14 unrelated postings from market statistics."
+    ]
+  }
+}

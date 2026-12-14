@@ -1,0 +1,92 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore, India",
+  "summary": "Market demand for Data Analysts in Bangalore features 9 clear matching ads across 9 unique employers with active recent postings. Compensation data is currently undisclosed across all analyzed postings, requiring internal benchmarking. Key technical skill requirements are dominated by SQL and Python.",
+  "insights": [
+    {
+      "category": "demand",
+      "title": "Active Hiring Demand",
+      "finding": "There are 9 clear matching ads across 9 unique employers, with 8 posted in the past 14 days and 4 in the past 7 days.",
+      "confidence": "Medium",
+      "supporting_postings": 9,
+      "supporting_posting_ids": [
+        "dmpMRDlnZHpUNU1xaWtvbUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVmxqWTJ3d1QxOURlamt6TjBkck0yOVlWMWx0YTE5TFdIaGFaemxuUkU5elMxcHFiRVpHUjNWVExVMTNTSE53V1Rkd1FscHphRFJyV1ZScmIyNTZVR3cwTVRscVRtdHZNa2xVZW1WV1ZWRk5XbEpMVTBkZlNtOTJOelYzT1UxbFlXRmpjMlphUlV4M1NrZzFWbkpTV2pjd2QybElWMmRZUzBKM01YVkJaRWsxTWpKSFJqWVNGMXBDT0dkaE4ySXlTemw1U21kTVVWQnFURVJxT0ZGWkdpSkJTRTR3UlRkSFFtdHJkRkIzVDFaeGJVNWlhM2hyTjNWQlpqaE5MV1I0TjI5Ujo3N2JhMTYxOQ",
+        "bEZzbVhNbFZ5TmlLb3pJSEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVFp5YnkxM2RUSjVWa2QwVm5kZk5HNWxPRzlKUWkxVFJIRlFOMGxIYzNGamJIVmpjM2RKVDJWbFRVMHRjMk5VVkVOWlNHMWxibVJ3TTFSZk5qTjVjRXN0ZEdOWVozWnBibkIyVFZkTlZtOW9VbnBpY1hWMFIxVXhXa1J4VFZOT2VsRnFhV2RRVUhwUk1FNWhORTVyUlZWWFpGVk9kVlYxVVRjeFQzSXlja2RzTmxKcGNuQVNGMXBDT0dkaE4ySXlTemw1U21kTVVWQnFURVJxT0ZGWkdpSkJTRTR3UlRkR1h6WkdkRlUyVDNZNFprVkZaMm8xZFdsUlRuTlZlakZNUkhWUjo0ODExYzI0ZA",
+        "OVJOenF6MUJhRXNYVUZYckFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXWFZrTWt0TWJYbHZlR2xpVjJGNVNtdHhlbTUwZG05ZmMxbGZNWEY0TlY5YWJsSllSM3BDUVhaYU1HOXZkbXh3WkdoRVlrb3hTVkpqUm1aeFlVRmlSVkJIVjNKT2IyTjFWelZUVmxZelNFTXplbFEyZERsT1NEZEROakprTUdsek9FbFZjMVF0YUhCWmQybzNWREZZTnpGbVQxUlZSV05QVWpKaVIydHFaMFJxTkRVNVFVUVNGMXBDT0dkaE4ySXlTemw1U21kTVVWQnFURVJxT0ZGWkdpSkJTRTR3UlRkSU9IaEdPVGxWYW1Sc09HbEdSblZzVlV4VVVVaFBTSFo0TVZGQjpmMTZiOTk0NQ",
+        "RWZad3A4VUhFcTNTVGRqd0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZUzFvUmpnM2NrNXhlVTUxUzJJek5tNW9OWFo2VDJwVE5rdEhRbWczYUdZM1NYcG9OWGhLV1ZCU1NUbGlNbTVDZG5GWGVXUmpRWFZ4YWtwbE0zYzFUV2QxUjFWeldWTjRhVjgyTW1FM09TMWlTRkY1VFhCblVVeElTbUZ3WVRJemRETjFVbUUyZVMxdE4zSkRVR2hQT0VKVVFXNU5lakJqUmtsUlgwazRWRFZzZFZocmVXc1NGMXBDT0dkaE4ySXlTemw1U21kTVVWQnFURVJxT0ZGWkdpSkJTRTR3UlRkR1JVUnZkMHg0VVZoV01rUk1jVkpsVkhwRFNsZEVNVWxtTlhsbjpmZDM4YmE0YQ",
+        "cWVVOUJ4QlVpeUFGdWhVNEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVTl6VkZrelJWaE9lSG81YVVSdlVFeHFSRVU1VTJKeFNtTndYMDlVUkZVd04xbDJiRU54YlhvM1IxOW5SMlZRWjJwTFQyVkRhV1JEYVRFMldIUnBUSE5ZY1dSNWREWTFNVlZLTVhSUGFWOTVlSE5IVm5oNFMyZEVUalE0TVZBdGRtZzJOMkZyWVV0Uk5uRmZkMkpQY0c1Tk1XUnhUWEIwY0hKcVVrWTBWV0Y2VldkVWVHNFNGMXBDT0dkaE4ySXlTemw1U21kTVVWQnFURVJxT0ZGWkdpSkJTRTR3UlRkRlIwczNORmxPWVdoVE5qbEpkVEptYjJwdVJEQTRhWFpYUzNKQjpmYWZiY2JlOA",
+        "Sk5CdDJiWDFKSkR1UlRJZkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbGN5YnpacFExZGtkM0pxWTJwbFRIbGtiMHhoTVV4TFlqRTVVbEE0T1ZsSVFUVnRObG93Y0hCVGJXdE5ReTFSU2poblFtRmhaV0pYTFVRdFQxTnlZVTV5WW01aWFtTklTMEpGTVhCRGJubzJhbGxaVUhVelgzQnZRMVEzVVVsZlZEUnViSEJVWkZZMWJtUlBNbDlQUm1sWmFHZGpkMUUxV1ZaVGVrbFVRVWRGVVZvd09Ha1NGMXBDT0dkaE4ySXlTemw1U21kTVVWQnFURVJxT0ZGWkdpSkJTRTR3UlRkSVptUXdTRko1YUhvd1NXTldhM2xpT0VnNU1rZGhTVmhtUkZwbjo1NDRkOGNiNw",
+        "eW5nR1hISEJOSmFPMDhFZUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVTV2UW0xc1NTMXRWV3AzV0U1alNrMUZSa0l0Vm1aUVNWRTVYemM0WjJWTFlqSTBja3hwU2tZdGVsaFJTVmR3WTFKMWFXcHhaRFZhTUU5MFVVRkRhak5JT0ZOUWREWjJRV1J1YVRoWVJFaENaVWt5YkRWWWF6bHhTREZ0UlRKd1NEUlJhVkl3TkVsV1R6aEJkaTFRYzNnM1lXNUpjazh0YVU1cFQxOUJTM2RRTlZGWVVWVVNGMlpvT0dkaE9WOVNSWEJRWVRGelVWQXRZbUZEZDBGSkdpSkJTRTR3UlRkSFpVSlpWR2QzUmxsU2JuRk5NV05mVVhoVk5uZDZRbGRCT1ZWMzoyNzVkNGVkYQ",
+        "WDRuUjVqdGRSQnJxbXlkTkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXWHBhWlRkWFpHZHZkbmd3V0d3NE1HOUxkR0pOUzFWclFWUjNWV2RyZW5oNlRITjFkRmxOYlZsWlJGRnJkazVZVlhGYVdFeGZlbTlFU1ZVdGNWTjFZVTR0Y1dRNFVYZHBiR1pvYzBOVFdVeDBWVVp6Y2pCcmVVeFdXWEpFU0VSME0wNU5PVWRsUjB4aVdYRmpVVlJwVWpocE5IWjNXR05ZY1RJNVNHODVabk5GY2s5VlFXa1NGMlpvT0dkaE9WOVNSWEJRWVRGelVWQXRZbUZEZDBGSkdpSkJTRTR3UlRkSWN6TjROWFZJUlhBeE1qbEVRVUkxYkZwTk5HMXpZazV2YUROMzplMDU3Zjc4Zg",
+        "MFI0Rzh3d3V2YkpySXBNWUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVU5DU2pRMk1WUkpWblJsU0UxNmJtbGhRMHhaZUdoT1FYbzRaVFZwVnpSb2VEZzVOMDVvV1ZONlZFZ3lZbHB3Tm5sdlNXNWFhRWx4UlVWSE5FaG1UVEZzVkZJMU9UaENVRms1WW1SdVoyMXJSamxvTTBGa2NuSm5VRFZGWkU1M09GaG5URlpuZFROc2FFWm1Za3RHYVdkMVYxaEJkMnBDUm5oRFV6azVORnBZYzJkUVpUQVNGMlpvT0dkaE9WOVNSWEJRWVRGelVWQXRZbUZEZDBGSkdpSkJTRTR3UlRkSVNFUTJWbTlrVkdGemRIQk1WSFIyTjJOTlVVWXlORFExYjBkQjpmMzA2NDMyMA"
+      ],
+      "evidence_refs": [
+        "E1"
+      ],
+      "caveat": "Plus 18 possible matches."
+    },
+    {
+      "category": "compensation",
+      "title": "Pay Transparency Gap",
+      "finding": "0 of 9 clear postings disclosed pay, with 0 comparable annual figures.",
+      "confidence": "Medium",
+      "supporting_postings": 9,
+      "supporting_posting_ids": [],
+      "evidence_refs": [
+        "E3"
+      ],
+      "caveat": "Salary band cannot be reliably estimated from this sample."
+    },
+    {
+      "category": "skills",
+      "title": "Core Technical Requirements",
+      "finding": "SQL appears in 4 of 9 clear postings (44%) and Python appears in 2 of 9 clear postings (22%).",
+      "confidence": "Medium",
+      "supporting_postings": 4,
+      "supporting_posting_ids": [
+        "bEZzbVhNbFZ5TmlLb3pJSEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVFp5YnkxM2RUSjVWa2QwVm5kZk5HNWxPRzlKUWkxVFJIRlFOMGxIYzNGamJIVmpjM2RKVDJWbFRVMHRjMk5VVkVOWlNHMWxibVJ3TTFSZk5qTjVjRXN0ZEdOWVozWnBibkIyVFZkTlZtOW9VbnBpY1hWMFIxVXhXa1J4VFZOT2VsRnFhV2RRVUhwUk1FNWhORTVyUlZWWFpGVk9kVlYxVVRjeFQzSXlja2RzTmxKcGNuQVNGMXBDT0dkaE4ySXlTemw1U21kTVVWQnFURVJxT0ZGWkdpSkJTRTR3UlRkR1h6WkdkRlUyVDNZNFprVkZaMm8xZFdsUlRuTlZlakZNUkhWUjo0ODExYzI0ZA",
+        "OVJOenF6MUJhRXNYVUZYckFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXWFZrTWt0TWJYbHZlR2xpVjJGNVNtdHhlbTUwZG05ZmMxbGZNWEY0TlY5YWJsSllSM3BDUVhaYU1HOXZkbXh3WkdoRVlrb3hTVkpqUm1aeFlVRmlSVkJIVjNKT2IyTjFWelZUVmxZelNFTXplbFEyZERsT1NEZEROakprTUdsek9FbFZjMVF0YUhCWmQybzNWREZZTnpGbVQxUlZSV05QVWpKaVIydHFaMFJxTkRVNVFVUVNGMXBDT0dkaE4ySXlTemw1U21kTVVWQnFURVJxT0ZGWkdpSkJTRTR3UlRkSU9IaEdPVGxWYW1Sc09HbEdSblZzVlV4VVVVaFBTSFo0TVZGQjpmMTZiOTk0NQ",
+        "RWZad3A4VUhFcTNTVGRqd0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZUzFvUmpnM2NrNXhlVTUxUzJJek5tNW9OWFo2VDJwVE5rdEhRbWczYUdZM1NYcG9OWGhLV1ZCU1NUbGlNbTVDZG5GWGVXUmpRWFZ4YWtwbE0zYzFUV2QxUjFWeldWTjRhVjgyTW1FM09TMWlTRkY1VFhCblVVeElTbUZ3WVRJemRETjFVbUUyZVMxdE4zSkRVR2hQT0VKVVFXNU5lakJqUmtsUlgwazRWRFZzZFZocmVXc1NGMXBDT0dkaE4ySXlTemw1U21kTVVWQnFURVJxT0ZGWkdpSkJTRTR3UlRkR1JVUnZkMHg0VVZoV01rUk1jVkpsVkhwRFNsZEVNVWxtTlhsbjpmZDM4YmE0YQ",
+        "WDRuUjVqdGRSQnJxbXlkTkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXWHBhWlRkWFpHZHZkbmd3V0d3NE1HOUxkR0pOUzFWclFWUjNWV2RyZW5oNlRITjFkRmxOYlZsWlJGRnJkazVZVlhGYVdFeGZlbTlFU1ZVdGNWTjFZVTR0Y1dRNFVYZHBiR1pvYzBOVFdVeDBWVVp6Y2pCcmVVeFdXWEpFU0VSME0wNU5PVWRsUjB4aVdYRmpVVlJwVWpocE5IWjNXR05ZY1RJNVNHODVabk5GY2s5VlFXa1NGMlpvT0dkaE9WOVNSWEJRWVRGelVWQXRZbUZEZDBGSkdpSkJTRTR3UlRkSWN6TjROWFZJUlhBeE1qbEVRVUkxYkZwTk5HMXpZazV2YUROMzplMDU3Zjc4Zg"
+      ],
+      "evidence_refs": [
+        "E4",
+        "E5"
+      ],
+      "caveat": null
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": "Insufficient disclosed pay data; benchmark internally before publishing.",
+    "top_skills": [
+      "SQL",
+      "Python",
+      "Advanced Excel",
+      "Power BI",
+      "AI-enabled technologies"
+    ],
+    "rationale": "The role aligns directly with active market demand in Bangalore, prioritizing core programming and data querying competencies like SQL and Python."
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "Active posting volume across multiple unique employers indicates steady market interest alongside limited pay transparency."
+  },
+  "run_notes": {
+    "clarifications": [],
+    "postings_analyzed": 27,
+    "clear_postings": 9,
+    "possible_postings": 18,
+    "excluded_postings": 2,
+    "geography": "Bangalore, India",
+    "date_window_days": 30,
+    "stop_reason": "page_budget",
+    "assumptions": [
+      "Confidence thresholds: High requires >= 10 verified clear postings in a sample of >= 15 clear ads; Medium covers 4–9 clear postings (or >= 10 in a smaller sample); Low covers < 4 clear postings or directional signals from possible matches.",
+      "Collection stopped early (page_budget) with 9 clear and 18 possible matches.",
+      "Small headline sample (9 clear matches); treat figures as directional.",
+      "Excluded 2 unrelated postings from market statistics.",
+      "Comparable annual pay is based on 0 of 9 clear postings (0 disclosed pay)."
+    ]
+  }
+}
