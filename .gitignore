@@ -1,0 +1,11 @@
+.env
+.env.*
+!/.env.example
+.venv/
+venv/
+web/node_modules/
+web/dist/
+__pycache__/
+/.runs/
+/tests/
+/Joveo_Talent_Agent_Assessment.pdf
