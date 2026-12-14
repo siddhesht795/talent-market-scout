@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { apiUrl } from './config.js'
+import { API_BASE_URL, apiUrl } from './config.js'
 import {
   ArrowDownToLine, ArrowRight, ArrowUp, BarChart3, Bookmark, Briefcase, Building2, Check,
   ChevronDown, ChevronLeft, ChevronRight, CircleAlert, CircleCheck, Code2, Cpu, ExternalLink,
@@ -47,6 +47,14 @@ const blockingLabels = {
   skills: 'the skills required',
 }
 
+function formatRequestError(problem) {
+  if (problem instanceof TypeError) {
+    const target = API_BASE_URL || 'local Uvicorn'
+    return `Could not reach the server (${target}). Check your connection or wait a moment if it is waking up.`
+  }
+  return problem.message
+}
+
 async function request(path, data, method) {
   const response = await fetch(apiUrl(path), method || data !== undefined ? {
     method: method || 'POST',
@@ -55,8 +63,10 @@ async function request(path, data, method) {
   } : undefined)
   const payload = await response.json().catch(() => null)
   if (!response.ok || !payload) {
-    const error = new Error(typeof payload?.detail === 'string'
-      ? payload.detail : (response.status === 422 ? 'Check the fields and try again.' : 'The app could not reach the server. Check that Uvicorn is running.'))
+    const fallback = response.status === 422
+      ? 'Check the fields and try again.'
+      : `The server (${API_BASE_URL || 'local Uvicorn'}) returned HTTP ${response.status || 'error'}. Please try again.`
+    const error = new Error(typeof payload?.detail === 'string' ? payload.detail : fallback)
     error.status = response.status
     throw error
   }
@@ -1451,7 +1461,7 @@ const confidenceTone = {
   Low: 'tier-unrelated',
 }
 
-function MarketBriefCard({ marketBrief }) {
+function MarketBriefCard({ runId, marketBrief }) {
   const brief = marketBrief.brief || marketBrief
   const markdown = marketBrief.markdown || ''
   const outlook = brief.hiring_outlook || {}
@@ -1579,11 +1589,16 @@ function MarketBriefCard({ marketBrief }) {
             <ArrowDownToLine size={17} aria-hidden="true" />Download JSON
           </button>
           {markdown && (
-            <button type="button" className="button button-primary"
+            <button type="button" className="button button-secondary"
               onClick={() => downloadText(markdown, 'talent-scout-market-brief.md', 'text/markdown')}>
               <ArrowDownToLine size={17} aria-hidden="true" />Download Markdown
             </button>
           )}
+          <a className="button button-primary"
+            href={apiUrl(`/api/runs/${runId}/brief/export.pdf`)}
+            download="talent-scout-market-brief.pdf">
+            <ArrowDownToLine size={17} aria-hidden="true" />Download PDF
+          </a>
         </div>
       </div>
     </section>
@@ -1749,7 +1764,7 @@ export default function App() {
       } else if (data.message && !restored) {
         setValue(data.message)
       }
-      setError(problem instanceof TypeError ? 'Could not reach the server. Check that Uvicorn is running.' : problem.message)
+      setError(formatRequestError(problem))
     } finally {
       setWorking(false)
       setPendingMessage('')
@@ -1765,7 +1780,7 @@ export default function App() {
       setRun(result)
     } catch (problem) {
       if (problem.status === 404) reset(run?.request || '')
-      setError(problem instanceof TypeError ? 'Could not reach the server. Check that Uvicorn is running.' : problem.message)
+      setError(formatRequestError(problem))
     } finally {
       setWorking(false)
     }
@@ -1795,7 +1810,7 @@ export default function App() {
       refreshSavedRuns()
     } catch (problem) {
       if (problem.status === 404) reset(run?.request || '')
-      setError(problem instanceof TypeError ? 'Could not reach the server. Check that Uvicorn is running.' : problem.message)
+      setError(formatRequestError(problem))
     } finally {
       setActiveSearch(null)
     }
@@ -1824,7 +1839,7 @@ export default function App() {
       refreshSavedRuns()
     } catch (problem) {
       if (problem.status === 404) reset(run?.request || '')
-      setError(problem instanceof TypeError ? 'Could not reach the server. Check that Uvicorn is running.' : problem.message)
+      setError(formatRequestError(problem))
     } finally {
       setAnalyzing(false)
     }
@@ -1840,7 +1855,7 @@ export default function App() {
       refreshSavedRuns()
     } catch (problem) {
       if (problem.status === 404) reset(run?.request || '')
-      setError(problem instanceof TypeError ? 'Could not reach the server. Check that Uvicorn is running.' : problem.message)
+      setError(formatRequestError(problem))
     } finally {
       setBriefing(false)
     }
@@ -1857,7 +1872,7 @@ export default function App() {
       setRun(result)
       if (profileToggle.current) profileToggle.current.open = false
     } catch (problem) {
-      setError(problem instanceof TypeError ? 'Could not reach the server. Check that Uvicorn is running.' : problem.message)
+      setError(formatRequestError(problem))
       refreshSavedRuns()
     } finally {
       setWorking(false)
@@ -1875,7 +1890,7 @@ export default function App() {
         reset()
       }
     } catch (problem) {
-      setError(problem instanceof TypeError ? 'Could not reach the server. Check that Uvicorn is running.' : problem.message)
+      setError(formatRequestError(problem))
       refreshSavedRuns()
     } finally {
       setWorking(false)
@@ -1892,7 +1907,7 @@ export default function App() {
       setPlansOpen(true)
       setSavedPlanSig(JSON.stringify(plan))
     } catch (problem) {
-      setError(problem instanceof TypeError ? 'Could not reach the server. Check that Uvicorn is running.' : problem.message)
+      setError(formatRequestError(problem))
     } finally {
       setSavingPlan(false)
     }
@@ -1911,7 +1926,7 @@ export default function App() {
       refreshSavedRuns()
       if (profileToggle.current) profileToggle.current.open = false
     } catch (problem) {
-      setError(problem instanceof TypeError ? 'Could not reach the server. Check that Uvicorn is running.' : problem.message)
+      setError(formatRequestError(problem))
     } finally {
       setWorking(false)
     }
@@ -2142,7 +2157,7 @@ export default function App() {
                     </>}
                     {run.market_brief && <>
                       <Message user><p>Generate the structured talent market brief.</p></Message>
-                      <Message arriving><MarketBriefCard marketBrief={run.market_brief} /></Message>
+                      <Message arriving><MarketBriefCard runId={run.id} marketBrief={run.market_brief} /></Message>
                     </>}
                     {activeSearch && (
                       <Message arriving>

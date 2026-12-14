@@ -6,6 +6,8 @@ from langchain_core.exceptions import OutputParserException
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from fpdf import FPDF
+
 from talent_scout.intake import Text
 from talent_scout.planning import invoke_gemini
 from talent_scout.retrieval import ModelUnavailable
@@ -534,6 +536,241 @@ def render_brief_markdown(brief: MarketBrief | dict) -> str:
         for note in data.run_notes.assumptions:
             lines.append(f"  - {note}")
     return "\n".join(lines) + "\n"
+
+
+_PDF_REPLACEMENTS = str.maketrans({
+    "–": "-",
+    "—": "-",
+    "−": "-",
+    "→": "->",
+    "·": "|",
+    "•": "-",
+    "“": '"',
+    "”": '"',
+    "‘": "'",
+    "’": "'",
+    "\u00a0": " ",
+})
+
+
+def _pdf_text(value: object) -> str:
+    text = str(value or "").translate(_PDF_REPLACEMENTS)
+    text = (
+        text.replace("₹", "INR ")
+        .replace("€", "EUR ")
+        .replace("£", "GBP ")
+        .replace("¥", "JPY ")
+    )
+    text = " ".join(text.split())
+    return text.encode("latin-1", "replace").decode("latin-1")
+
+
+def _draw_brief_pdf(
+    data: MarketBrief,
+    *,
+    scale: float,
+    max_insights: int,
+    include_caveats: bool,
+    include_assumptions: bool,
+) -> tuple[bytes, float]:
+    pdf = FPDF(orientation="P", unit="mm", format="A4")
+    pdf.set_auto_page_break(auto=False)
+    margin = 12.0
+    content_w = 210.0 - (2 * margin)
+    pdf.set_margins(margin, 10.0, margin)
+    pdf.add_page()
+
+    fs_body = 9.0 * scale
+    fs_small = 7.8 * scale
+    fs_head = 10.2 * scale
+    lh_body = 4.2 * scale
+    lh_small = 3.6 * scale
+    gap_sm = 2.0 * scale
+    gap_md = 3.4 * scale
+
+    outlook_colors = {
+        "Favourable": (4, 124, 88),
+        "Competitive": (166, 98, 12),
+        "Hard to fill": (148, 43, 32),
+    }
+
+    # Header banner
+    header_h = 21.0 * max(scale, 0.85)
+    pdf.set_fill_color(30, 23, 2)
+    pdf.rect(0, 0, 210.0, header_h, style="F")
+    pdf.set_xy(margin, 3.2 * max(scale, 0.85))
+    pdf.set_font("Helvetica", "B", max(7.2, 8.0 * scale))
+    pdf.set_text_color(134, 215, 186)
+    pdf.cell(content_w - 42, 4.0, _pdf_text("TALENT MARKET SCOUT  |  SINGLE-PAGE MARKET BRIEF"))
+
+    rating = data.hiring_outlook.rating
+    pill_rgb = outlook_colors.get(rating, (4, 124, 88))
+    pdf.set_fill_color(*pill_rgb)
+    pdf.set_xy(210.0 - margin - 38, 4.0 * max(scale, 0.85))
+    pdf.set_font("Helvetica", "B", max(7.5, 8.2 * scale))
+    pdf.set_text_color(255, 255, 255)
+    pdf.cell(38, 6.2, _pdf_text(rating.upper()), align="C", fill=True)
+
+    pdf.set_xy(margin, 8.2 * max(scale, 0.85))
+    pdf.set_font("Helvetica", "B", max(12.0, 14.5 * scale))
+    pdf.set_text_color(250, 247, 232)
+    pdf.multi_cell(content_w - 42, 5.6 * max(scale, 0.85), _pdf_text(f"{data.role}  |  {data.location}"))
+
+    pdf.set_y(header_h + gap_md)
+
+    def section_title(title: str):
+        pdf.set_font("Helvetica", "B", fs_head)
+        pdf.set_text_color(2, 100, 71)
+        pdf.cell(content_w, 4.6 * scale, _pdf_text(title.upper()), new_x="LMARGIN", new_y="NEXT")
+        pdf.set_draw_color(201, 196, 183)
+        y = pdf.get_y()
+        pdf.line(margin, y, 210.0 - margin, y)
+        pdf.set_y(y + 1.4 * scale)
+
+    # Executive Summary + Outlook
+    section_title("Executive Summary")
+    pdf.set_font("Helvetica", "", fs_body)
+    pdf.set_text_color(30, 23, 2)
+    pdf.multi_cell(content_w, lh_body, _pdf_text(data.summary), new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(0.8 * scale)
+    pdf.set_font("Helvetica", "B", fs_small)
+    pdf.set_text_color(52, 32, 5)
+    pdf.multi_cell(
+        content_w,
+        lh_small,
+        _pdf_text(f"Hiring Outlook ({rating}): {data.hiring_outlook.reason}"),
+        new_x="LMARGIN",
+        new_y="NEXT",
+    )
+    pdf.ln(gap_md)
+
+    # Recommendations Panel
+    section_title("Recommendations")
+    box_top = pdf.get_y()
+    col_w = (content_w - 4) / 2.0
+    skills_str = ", ".join(data.recommendations.top_skills) if data.recommendations.top_skills else "None verified"
+
+    pdf.set_fill_color(247, 245, 243)
+    pdf.set_draw_color(201, 196, 183)
+    # Render recommendations cleanly inside bordered block by measuring height after text
+    inner_x = margin + 2.5
+    inner_w = content_w - 5.0
+    pdf.set_xy(inner_x, box_top + 2.0 * scale)
+    pdf.set_font("Helvetica", "B", fs_small)
+    pdf.set_text_color(94, 89, 72)
+    pdf.cell(col_w, lh_small, "SUGGESTED JOB TITLE")
+    pdf.set_xy(inner_x + col_w + 2, box_top + 2.0 * scale)
+    pdf.cell(col_w, lh_small, "RECOMMENDED SALARY BAND", new_x="LMARGIN", new_y="NEXT")
+
+    row_y = pdf.get_y()
+    pdf.set_font("Helvetica", "B", fs_body)
+    pdf.set_text_color(30, 23, 2)
+    pdf.set_xy(inner_x, row_y)
+    pdf.multi_cell(col_w, lh_body, _pdf_text(data.recommendations.suggested_title))
+    left_end = pdf.get_y()
+    pdf.set_xy(inner_x + col_w + 2, row_y)
+    pdf.multi_cell(col_w, lh_body, _pdf_text(data.recommendations.salary_band))
+    right_end = pdf.get_y()
+
+    pdf.set_xy(inner_x, max(left_end, right_end) + 1.2 * scale)
+    pdf.set_font("Helvetica", "B", fs_small)
+    pdf.set_text_color(94, 89, 72)
+    pdf.cell(inner_w, lh_small, "TOP SKILLS TO LEAD WITH", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_x(inner_x)
+    pdf.set_font("Helvetica", "", fs_body)
+    pdf.set_text_color(30, 23, 2)
+    pdf.multi_cell(inner_w, lh_body, _pdf_text(skills_str), new_x="LMARGIN", new_y="NEXT")
+
+    pdf.set_x(inner_x)
+    pdf.set_font("Helvetica", "B", fs_small)
+    pdf.set_text_color(94, 89, 72)
+    pdf.cell(inner_w, lh_small, "RATIONALE", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_x(inner_x)
+    pdf.set_font("Helvetica", "", fs_small)
+    pdf.set_text_color(52, 32, 5)
+    pdf.multi_cell(inner_w, lh_small, _pdf_text(data.recommendations.rationale), new_x="LMARGIN", new_y="NEXT")
+    box_bottom = pdf.get_y() + 2.0 * scale
+    pdf.rect(margin, box_top, content_w, box_bottom - box_top, style="D")
+    pdf.set_y(box_bottom + gap_md)
+
+    # Evidence-Backed Insights
+    shown_insights = data.insights[:max_insights]
+    section_title(f"Evidence-Backed Insights ({len(shown_insights)})")
+    for item in shown_insights:
+        if pdf.get_y() > 266.0:
+            break
+        refs = ", ".join(item.evidence_refs)
+        header_line = f"[{item.confidence} | {item.supporting_postings} postings | {refs}] {item.title}"
+        pdf.set_font("Helvetica", "B", fs_body)
+        pdf.set_text_color(30, 23, 2)
+        pdf.multi_cell(content_w, lh_body, _pdf_text(header_line), new_x="LMARGIN", new_y="NEXT")
+        pdf.set_font("Helvetica", "", fs_small)
+        pdf.set_text_color(52, 32, 5)
+        pdf.multi_cell(content_w, lh_small, _pdf_text(item.finding), new_x="LMARGIN", new_y="NEXT")
+        if include_caveats and item.caveat and pdf.get_y() < 268.0:
+            pdf.set_font("Helvetica", "I", max(6.8, fs_small - 0.5))
+            pdf.set_text_color(94, 89, 72)
+            pdf.multi_cell(content_w, lh_small * 0.92, _pdf_text(f"Caveat: {item.caveat}"), new_x="LMARGIN", new_y="NEXT")
+        pdf.ln(gap_sm)
+
+    # Run Notes Footer
+    pdf.ln(0.5 * scale)
+    section_title("Run Notes & Methodology")
+    rn = data.run_notes
+    scope_line = (
+        f"Analyzed {rn.postings_analyzed} postings ({rn.clear_postings} high confidence, "
+        f"{rn.possible_postings} medium confidence, {rn.excluded_postings} excluded)"
+    )
+    if rn.geography:
+        scope_line += f" | Scope: {rn.geography}"
+    if rn.date_window_days:
+        scope_line += f", past {rn.date_window_days} days"
+    if rn.stop_reason:
+        scope_line += f" | Stop: {rn.stop_reason}"
+
+    pdf.set_font("Helvetica", "", max(6.8, fs_small - 0.3))
+    pdf.set_text_color(94, 89, 72)
+    pdf.multi_cell(content_w, lh_small * 0.92, _pdf_text(scope_line), new_x="LMARGIN", new_y="NEXT")
+
+    if rn.clarifications and pdf.get_y() < 277.0:
+        qa_text = "Clarifications: " + " ; ".join(
+            f"{qa.field}: {qa.question} -> {qa.answer}" for qa in rn.clarifications[:3]
+        )
+        pdf.multi_cell(content_w, lh_small * 0.92, _pdf_text(qa_text), new_x="LMARGIN", new_y="NEXT")
+
+    if include_assumptions and rn.assumptions and pdf.get_y() < 280.0:
+        for note in rn.assumptions[:3]:
+            if pdf.get_y() >= 283.0:
+                break
+            pdf.multi_cell(content_w, lh_small * 0.92, _pdf_text(f"- {note}"), new_x="LMARGIN", new_y="NEXT")
+
+    return bytes(pdf.output()), pdf.get_y()
+
+
+def render_brief_pdf(brief: MarketBrief | dict) -> bytes:
+    """Render the talent market brief strictly as a single A4 page PDF."""
+    data = brief if isinstance(brief, MarketBrief) else MarketBrief.model_validate(brief)
+    presets = [
+        (1.0, len(data.insights), True, True),
+        (0.92, len(data.insights), True, True),
+        (0.84, len(data.insights), True, True),
+        (0.78, min(len(data.insights), 6), True, True),
+        (0.74, min(len(data.insights), 5), False, False),
+        (0.70, min(len(data.insights), 4), False, False),
+    ]
+    last_bytes = b""
+    for scale, max_insights, caveats, assumptions in presets:
+        pdf_bytes, final_y = _draw_brief_pdf(
+            data,
+            scale=scale,
+            max_insights=max_insights,
+            include_caveats=caveats,
+            include_assumptions=assumptions,
+        )
+        last_bytes = pdf_bytes
+        if final_y <= 286.0:
+            return pdf_bytes
+    return last_bytes
 
 
 def build_brief_graph(draft_fn: DraftBrief = draft_brief_with_gemini):

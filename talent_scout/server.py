@@ -19,7 +19,7 @@ from langgraph.types import Command
 from pydantic import BaseModel, Field, StringConstraints, ValidationError
 
 from talent_scout.analysis import analyze_postings, export_analysis_excel
-from talent_scout.brief import generate_market_brief
+from talent_scout.brief import generate_market_brief, render_brief_pdf
 from talent_scout.intake import (
     BROAD_TITLES,
     IntakeResponseError,
@@ -546,6 +546,25 @@ def create_app(
             briefs.pop(run_id, None)
             return persist_run(run_id, present(run_id, state, pause, unfinished))
 
+    @app.get("/api/runs/{run_id}/brief/export.pdf")
+    def export_brief_pdf(run_id: UUID):
+        with locks[run_id.int % len(locks)]:
+            state, pause, unfinished = snapshot(run_id)
+            if pause or unfinished or state.get("planning_status") != "ready":
+                raise HTTPException(409, "Approve the search plan before exporting the brief.")
+            market_brief = briefs.get(run_id)
+            if not market_brief or not market_brief.get("brief"):
+                raise HTTPException(409, "Generate the market brief before exporting PDF.")
+            try:
+                pdf_bytes = render_brief_pdf(market_brief["brief"])
+            except ValidationError:
+                raise HTTPException(422, "Stored market brief cannot be rendered as PDF.") from None
+            return Response(
+                content=pdf_bytes,
+                media_type="application/pdf",
+                headers={"Content-Disposition": 'attachment; filename="talent-scout-market-brief.pdf"'},
+            )
+
     def _combined_job_search(job_search: dict) -> dict:
         rows = []
         seen_ids: set[str] = set()
@@ -651,6 +670,25 @@ def create_app(
             briefs.pop(run_id, None)
             return persist_run(run_id, present(run_id, state, pause, unfinished))
 
+    @app.get("/api/runs/{run_id}/brief/export.pdf")
+    def export_brief_pdf(run_id: UUID):
+        with locks[run_id.int % len(locks)]:
+            state, pause, unfinished = snapshot(run_id)
+            if pause or unfinished or state.get("planning_status") != "ready":
+                raise HTTPException(409, "Approve the search plan before exporting the brief.")
+            market_brief = briefs.get(run_id)
+            if not market_brief or not market_brief.get("brief"):
+                raise HTTPException(409, "Generate the market brief before exporting PDF.")
+            try:
+                pdf_bytes = render_brief_pdf(market_brief["brief"])
+            except ValidationError:
+                raise HTTPException(422, "Stored market brief cannot be rendered as PDF.") from None
+            return Response(
+                content=pdf_bytes,
+                media_type="application/pdf",
+                headers={"Content-Disposition": 'attachment; filename="talent-scout-market-brief.pdf"'},
+            )
+
     @app.post("/api/runs/{run_id}/analyze")
     def analyze_jobs(run_id: UUID):
         with locks[run_id.int % len(locks)]:
@@ -670,6 +708,25 @@ def create_app(
                 raise HTTPException(502, "Market analysis returned an unreadable response. Try again.") from None
             briefs.pop(run_id, None)
             return persist_run(run_id, present(run_id, state, pause, unfinished))
+
+    @app.get("/api/runs/{run_id}/brief/export.pdf")
+    def export_brief_pdf(run_id: UUID):
+        with locks[run_id.int % len(locks)]:
+            state, pause, unfinished = snapshot(run_id)
+            if pause or unfinished or state.get("planning_status") != "ready":
+                raise HTTPException(409, "Approve the search plan before exporting the brief.")
+            market_brief = briefs.get(run_id)
+            if not market_brief or not market_brief.get("brief"):
+                raise HTTPException(409, "Generate the market brief before exporting PDF.")
+            try:
+                pdf_bytes = render_brief_pdf(market_brief["brief"])
+            except ValidationError:
+                raise HTTPException(422, "Stored market brief cannot be rendered as PDF.") from None
+            return Response(
+                content=pdf_bytes,
+                media_type="application/pdf",
+                headers={"Content-Disposition": 'attachment; filename="talent-scout-market-brief.pdf"'},
+            )
 
     @app.get("/api/runs/{run_id}/analysis/export.xlsx")
     def export_analysis_xlsx(run_id: UUID):
@@ -713,6 +770,25 @@ def create_app(
             except ValueError:
                 raise HTTPException(502, "Market brief could not be validated. Try again.") from None
             return persist_run(run_id, present(run_id, state, pause, unfinished))
+
+    @app.get("/api/runs/{run_id}/brief/export.pdf")
+    def export_brief_pdf(run_id: UUID):
+        with locks[run_id.int % len(locks)]:
+            state, pause, unfinished = snapshot(run_id)
+            if pause or unfinished or state.get("planning_status") != "ready":
+                raise HTTPException(409, "Approve the search plan before exporting the brief.")
+            market_brief = briefs.get(run_id)
+            if not market_brief or not market_brief.get("brief"):
+                raise HTTPException(409, "Generate the market brief before exporting PDF.")
+            try:
+                pdf_bytes = render_brief_pdf(market_brief["brief"])
+            except ValidationError:
+                raise HTTPException(422, "Stored market brief cannot be rendered as PDF.") from None
+            return Response(
+                content=pdf_bytes,
+                media_type="application/pdf",
+                headers={"Content-Disposition": 'attachment; filename="talent-scout-market-brief.pdf"'},
+            )
 
     if WEB_DIST.is_dir():
         app.mount("/", StaticFiles(directory=WEB_DIST, html=True), name="workspace")
