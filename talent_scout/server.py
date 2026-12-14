@@ -1,12 +1,16 @@
 import inspect
 import json
+import os
+from contextlib import contextmanager
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
-from threading import Lock
+from threading import Event, Lock
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from httpx import TransportError
@@ -16,7 +20,14 @@ from pydantic import BaseModel, Field, StringConstraints, ValidationError
 
 from talent_scout.analysis import analyze_postings, export_analysis_excel
 from talent_scout.brief import generate_market_brief
-from talent_scout.intake import BROAD_TITLES, IntakeUnavailable, OptionalDetails, Text, create_extractor
+from talent_scout.intake import (
+    BROAD_TITLES,
+    IntakeResponseError,
+    IntakeUnavailable,
+    OptionalDetails,
+    Text,
+    create_extractor,
+)
 from talent_scout.planning import (
     PlanEdit,
     PlanningUnavailable,
@@ -81,6 +92,7 @@ class ContinueRequest(BaseModel):
 class FetchRequest(BaseModel):
     page_budget: int | None = Field(default=None, ge=1, le=50, strict=True)
     geography: Text | None = None
+    search_id: UUID | None = None
 
 
 class ImportPlanRequest(BaseModel):
@@ -91,6 +103,16 @@ class SimilarSearchRequest(BaseModel):
     posting_ids: list[str] = Field(min_length=1, max_length=10)
     target_postings: int = Field(default=15, ge=1, le=100, strict=True)
     note: str | None = None
+    search_id: UUID | None = None
+
+
+@dataclass
+class ActiveSearch:
+    stop: Event = field(default_factory=Event)
+    progress: dict = field(default_factory=lambda: {
+        "pages_fetched": 0,
+        "counts": dict.fromkeys(("clear", "possible", "unrelated"), 0),
+    })
 
 
 def create_app(
@@ -102,6 +124,14 @@ def create_app(
     store_dir: Path | None = None,
 ) -> FastAPI:
     app = FastAPI(title="Talent Market Scout")
+    cors_env = os.getenv("CORS_ORIGINS", "*").strip()
+    allow_origins = [origin.strip() for origin in cors_env.split(",") if origin.strip()] if cors_env else ["*"]
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=allow_origins,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
     if store_dir is None and graph is None:
         store_dir = RUNS_DIR
     store = InMemoryStore()
@@ -132,6 +162,7 @@ def create_app(
         )
     if collect is None:
         collect = collect_postings
+    collect_params = inspect.signature(collect).parameters
     if analyze is None:
         analyze = analyze_postings
     if brief_generator is None:
@@ -145,6 +176,40 @@ def create_app(
     restored_states: dict[UUID, dict] = {}
     cached_runs: dict[UUID, dict] = {}
     deleted_runs: set[UUID] = set()
+    active_searches: dict[tuple[UUID, UUID], ActiveSearch] = {}
+    active_search_lock = Lock()
+
+    @contextmanager
+    def track_search(run_id: UUID, search_id: UUID | None):
+        if search_id is None:
+            yield {}
+            return
+
+        key = (run_id, search_id)
+        search = ActiveSearch()
+        with active_search_lock:
+            active_searches[key] = search
+
+        def publish(progress: dict):
+            with active_search_lock:
+                search.progress = progress
+
+        try:
+            yield {"on_progress": publish, "should_stop": search.stop.is_set}
+        finally:
+            with active_search_lock:
+                active_searches.pop(key, None)
+
+    def search_progress(run_id: UUID, search_id: UUID, *, stop: bool = False) -> dict:
+        # The original search request holds the run lock while it is working.
+        # Progress and stop requests use their own lock so they can respond immediately.
+        with active_search_lock:
+            search = active_searches.get((run_id, search_id))
+            if search is None:
+                raise HTTPException(404, "This search is no longer active.")
+            if stop:
+                search.stop.set()
+            return {**search.progress, "stopping": search.stop.is_set()}
 
     def config(run_id: UUID) -> dict:
         return {"configurable": {"thread_id": str(run_id)}}
@@ -245,6 +310,8 @@ def create_app(
             graph.invoke(payload, run_config)
         except IntakeUnavailable as error:
             raise HTTPException(503, str(error)) from None
+        except IntakeResponseError as error:
+            raise HTTPException(502, str(error)) from None
         except TransportError:
             raise HTTPException(503, "Could not reach the model provider. Try again.") from None
         except ValueError:
@@ -441,9 +508,18 @@ def create_app(
             invoke(None, config(run_id))
             return present(run_id, *snapshot(run_id))
 
+    @app.get("/api/runs/{run_id}/searches/{search_id}")
+    def read_search_progress(run_id: UUID, search_id: UUID, response: Response):
+        response.headers["Cache-Control"] = "no-store"
+        return search_progress(run_id, search_id)
+
+    @app.post("/api/runs/{run_id}/searches/{search_id}/stop")
+    def stop_search(run_id: UUID, search_id: UUID):
+        return search_progress(run_id, search_id, stop=True)
+
     @app.post("/api/runs/{run_id}/fetch")
     def fetch_jobs(run_id: UUID, body: FetchRequest):
-        with locks[run_id.int % len(locks)]:
+        with locks[run_id.int % len(locks)], track_search(run_id, body.search_id) as controls:
             state, pause, unfinished = snapshot(run_id)
             if pause or unfinished or state.get("planning_status") != "ready" or not state.get("search_plan"):
                 raise HTTPException(409, "Approve the search plan before fetching job postings.")
@@ -453,7 +529,9 @@ def create_app(
                     update={"scope": SearchScope(geography=body.geography, date_window_days=plan.scope.date_window_days)}
                 )
             try:
-                result = collect(plan, body.page_budget)
+                result = collect(plan, body.page_budget, **{
+                    key: value for key, value in controls.items() if key in collect_params
+                })
             except (TransportError, ModelUnavailable) as error:
                 detail = str(error) if isinstance(error, ModelUnavailable) and str(error) else "Could not reach the job search services. Try again."
                 raise HTTPException(503, detail) from None
@@ -504,7 +582,7 @@ def create_app(
 
     @app.post("/api/runs/{run_id}/similar-search")
     def similar_search(run_id: UUID, body: SimilarSearchRequest):
-        with locks[run_id.int % len(locks)]:
+        with locks[run_id.int % len(locks)], track_search(run_id, body.search_id) as controls:
             state, pause, unfinished = snapshot(run_id)
             if pause or unfinished or state.get("planning_status") != "ready" or not state.get("search_plan"):
                 raise HTTPException(409, "Approve the search plan before searching similar postings.")
@@ -521,11 +599,10 @@ def create_app(
             base_plan = SearchPlan.model_validate(state["search_plan"])
             try:
                 refined_plan = refine(base_plan, selected, target_postings=body.target_postings, note=body.note)
-                params = inspect.signature(collect).parameters
-                if "exclude_ids" in params:
-                    result = collect(refined_plan, None, exclude_ids=seen_ids, exclude_urls=seen_urls)
-                else:
-                    result = collect(refined_plan, None)
+                options = {**controls, "exclude_ids": seen_ids, "exclude_urls": seen_urls}
+                result = collect(refined_plan, None, **{
+                    key: value for key, value in options.items() if key in collect_params
+                })
             except (PlanningUnavailable, ModelUnavailable, TransportError) as error:
                 detail = str(error) if str(error) else "Could not complete the similar-jobs search. Try again."
                 raise HTTPException(503, detail) from None

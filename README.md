@@ -30,7 +30,7 @@ A recruiter asked to scope a role in a new market has to answer several question
 
 1. **Describe the hire.** Choose a role and location. Try `Engineer` and `Pune, India`, then answer `Build and maintain ETL data pipelines` when Scout asks what the engineer will do. Add or skip preferences such as work setup, currency, and skills.
 2. **Approve the plan.** Review the proposed title, variants, location, dates, posting target, and relevance criteria. Edit anything that would change which ads count as comparable. Save the plan if you want to reuse it.
-3. **Inspect the results.** Check the search rounds and stop reason. Filter postings by match confidence, open a posting’s explanation, or select examples to start a similar search.
+3. **Inspect the results.** Watch the high, medium, and low confidence counts update after each page is classified. Use **Stop search** to keep the collected postings and end the search after the current page. Afterward, check the search rounds and stop reason, filter postings by confidence, or select examples to start a similar search.
 4. **Analyze the market.** Compare recent demand, top employers, disclosed pay, and skill frequency. Export the analysis as an Excel workbook.
 5. **Generate the brief.** Review the findings, confidence and support counts, recommended title and salary band, hiring outlook, and run notes. Export the brief as JSON or Markdown.
 
@@ -79,7 +79,7 @@ Detailed graphs are available for [intake](flowcharts/box1-langgraph.md), [intak
 | --- | --- | --- |
 | **Intake** | Qwen on Groq extracts a typed hiring profile. Python checks extracted values against the recruiter’s message and routes gaps in the role or location to a follow-up. | [intake.py](talent_scout/intake.py) |
 | **Planning** | Gemini proposes a primary title, alternatives, and relevance criteria. The plan carries the user’s constraints and search scope into the approval step. | [planning.py](talent_scout/planning.py) |
-| **Retrieval** | Gemini selects the first LangChain search action. Python handles pagination, date filters, deduplication, and checks the evidence for clear matches. The graph can try a similar title and a wider date window, with at most two broadening rounds. | [retrieval.py](talent_scout/retrieval.py), [jsearch.py](talent_scout/jsearch.py) |
+| **Retrieval** | Gemini selects the first LangChain search action. Internship queries include the requested level and use a required skill as an initial search term. Python handles pagination, date filters, deduplication, and checks the evidence for clear matches. The graph can try a similar title and a wider date window, with at most two broadening rounds. | [retrieval.py](talent_scout/retrieval.py), [jsearch.py](talent_scout/jsearch.py) |
 | **Analysis** | LangGraph `Send` distributes extraction in batches of up to 12. Python merges known skill aliases, counts each skill once per posting, and computes demand and compensation from clear matches. Possible matches are reported separately. | [analysis.py](talent_scout/analysis.py) |
 | **Brief** | Gemini drafts a Pydantic brief. Python checks evidence references and recommended skills, computes support counts and confidence, and renders Markdown. The validation loop allows one revision. | [brief.py](talent_scout/brief.py) |
 
@@ -136,6 +136,8 @@ FastAPI serves the interactive API reference at [localhost:8000/docs](http://127
 | `POST /api/runs/{run_id}/continue` | Answers a question or submits a plan decision using the current turn ID. |
 | `POST /api/runs/{run_id}/fetch` | Searches using the approved plan. |
 | `POST /api/runs/{run_id}/similar-search` | Runs a follow-up search based on selected postings. |
+| `GET /api/runs/{run_id}/searches/{search_id}` | Reads current confidence counts and the number of checked pages for an active search. |
+| `POST /api/runs/{run_id}/searches/{search_id}/stop` | Requests a stop. The original search request returns the retained postings. |
 | `POST /api/runs/{run_id}/analyze` | Analyzes deduplicated postings across the run’s searches. |
 | `GET /api/runs/{run_id}/analysis/export.xlsx` | Downloads the analysis workbook. |
 | `POST /api/runs/{run_id}/brief` | Generates the structured brief and Markdown. |

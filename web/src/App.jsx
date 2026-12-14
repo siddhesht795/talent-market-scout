@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { apiUrl } from './config.js'
 import {
   ArrowDownToLine, ArrowRight, ArrowUp, BarChart3, Bookmark, Briefcase, Building2, Check,
   ChevronDown, ChevronLeft, ChevronRight, CircleAlert, CircleCheck, Code2, Cpu, ExternalLink,
@@ -47,7 +48,7 @@ const blockingLabels = {
 }
 
 async function request(path, data, method) {
-  const response = await fetch(path, method || data !== undefined ? {
+  const response = await fetch(apiUrl(path), method || data !== undefined ? {
     method: method || 'POST',
     headers: data === undefined ? undefined : { 'Content-Type': 'application/json' },
     body: data === undefined ? undefined : JSON.stringify(data),
@@ -682,6 +683,7 @@ function formatMoney(amount, currency = 'USD') {
 }
 
 const stopReasonCopy = {
+  user_stopped: { tone: 'neutral', label: 'Stopped by you', detail: 'The search stopped. Any postings collected so far are shown below.' },
   target_reached: { tone: 'success', label: 'Target reached', detail: 'Collected enough high-confidence matches to satisfy your search plan.' },
   page_budget: { tone: 'neutral', label: 'Search limit reached', detail: 'Stopped at the internal search safety limit.' },
   search_exhausted: { tone: 'neutral', label: 'Search exhausted', detail: 'Checked all available pages and planned broadening rounds.' },
@@ -705,6 +707,37 @@ const tierLabels = {
   clear: 'High',
   possible: 'Medium',
   unrelated: 'Low',
+}
+
+function SearchProgressCard({ progress, similar, stopPending, onStop }) {
+  const stopping = stopPending || progress?.stopping
+
+  return (
+    <section className="plan-card" aria-labelledby="search-progress-heading">
+      <div className="retrieval-header">
+        <div>
+          <h2 className="plan-title" id="search-progress-heading">
+            {similar ? 'Searching for similar postings' : 'Searching job postings'}
+          </h2>
+          <p className="plan-lead" role="status">
+            {stopping ? 'Stopping after the work already in progress…'
+              : 'Finding jobs and checking how well they fit…'}
+          </p>
+        </div>
+        <button type="button" className="button button-secondary" disabled={!progress || stopping} onClick={onStop}>
+          {stopping ? 'Stopping…' : 'Stop search'}
+        </button>
+      </div>
+      <dl className="retrieval-metrics retrieval-metrics-3" aria-live="polite" aria-label="Postings found so far">
+        {Object.entries(tierLabels).map(([tier, label]) => (
+          <div key={tier} className={`metric-box ${tier === 'clear' ? 'metric-clear' : ''}`}>
+            <dt>{label} confidence</dt>
+            <dd>{progress?.counts?.[tier] ?? 0}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
 }
 
 const POSTINGS_PER_PAGE = 6
@@ -1393,7 +1426,7 @@ function MarketAnalysisResults({ runId, analysis, busy, briefing, marketBrief, o
           </details>
         ) : <span />}
         <div className="retrieval-toolbar-actions">
-          <a className="button button-secondary" href={`/api/runs/${runId}/analysis/export.xlsx`} download="talent-scout-market-analysis.xlsx">
+          <a className="button button-secondary" href={apiUrl(`/api/runs/${runId}/analysis/export.xlsx`)} download="talent-scout-market-analysis.xlsx">
             <ArrowDownToLine size={17} aria-hidden="true" />Download Excel (.xlsx)
           </a>
           <button type="button" className="button button-primary" disabled={busy} onClick={onGenerateBrief}>
@@ -1567,8 +1600,9 @@ export default function App() {
   const [value, setValue] = useState('')
   const [pendingMessage, setPendingMessage] = useState('')
   const [working, setWorking] = useState(false)
-  const [fetching, setFetching] = useState(false)
-  const [searchingSimilar, setSearchingSimilar] = useState(false)
+  const [activeSearch, setActiveSearch] = useState(null)
+  const [searchProgress, setSearchProgress] = useState(null)
+  const [stopPending, setStopPending] = useState(false)
   const [analyzing, setAnalyzing] = useState(false)
   const [briefing, setBriefing] = useState(false)
   const [selectedPostings, setSelectedPostings] = useState([])
@@ -1582,6 +1616,8 @@ export default function App() {
   const field = useRef(null)
   const thread = useRef(null)
   const profileToggle = useRef(null)
+  const fetching = activeSearch?.kind === 'fetch'
+  const searchingSimilar = activeSearch?.kind === 'similar-search'
   const busy = working || fetching || searchingSimilar || analyzing || briefing
 
   function refreshSavedRuns() {
@@ -1647,6 +1683,26 @@ export default function App() {
       thread.current?.scrollTo({ top: thread.current.scrollHeight, behavior })
     }
   }, [busy, error])
+
+  useEffect(() => {
+    if (!activeSearch) return
+    let active = true
+    let timer
+    async function poll() {
+      try {
+        const progress = await request(activeSearch.progressPath)
+        if (active) setSearchProgress(progress)
+      } catch {
+        // The search POST can still be starting or finishing.
+      }
+      if (active) timer = setTimeout(poll, 750)
+    }
+    poll()
+    return () => {
+      active = false
+      clearTimeout(timer)
+    }
+  }, [activeSearch])
 
   function reset(text = '') {
     sessionStorage.removeItem(runKey)
@@ -1716,28 +1772,24 @@ export default function App() {
   }
 
   async function fetchJobs(data = {}) {
-    if (busy || !run) return
-    setFetching(true)
-    setError('')
-    setSelectedPostings([])
-    try {
-      const result = await request(`/api/runs/${run.id}/fetch`, data)
-      setRun(result)
-      refreshSavedRuns()
-    } catch (problem) {
-      if (problem.status === 404) reset(run?.request || '')
-      setError(problem instanceof TypeError ? 'Could not reach the server. Check that Uvicorn is running.' : problem.message)
-    } finally {
-      setFetching(false)
-    }
+    await runSearch('fetch', data)
   }
 
   async function searchSimilarJobs(data) {
+    await runSearch('similar-search', data)
+  }
+
+  async function runSearch(kind, data) {
     if (busy || !run) return
-    setSearchingSimilar(true)
+    const searchId = crypto.randomUUID()
+    const base = `/api/runs/${run.id}`
+    setActiveSearch({ kind, progressPath: `${base}/searches/${searchId}` })
+    setSearchProgress(null)
+    setStopPending(false)
     setError('')
+    if (kind === 'fetch') setSelectedPostings([])
     try {
-      const result = await request(`/api/runs/${run.id}/similar-search`, data)
+      const result = await request(`${base}/${kind}`, { ...data, search_id: searchId })
       setRun(result)
       setSelectedPostings([])
       refreshSavedRuns()
@@ -1745,7 +1797,20 @@ export default function App() {
       if (problem.status === 404) reset(run?.request || '')
       setError(problem instanceof TypeError ? 'Could not reach the server. Check that Uvicorn is running.' : problem.message)
     } finally {
-      setSearchingSimilar(false)
+      setActiveSearch(null)
+    }
+  }
+
+  async function stopActiveSearch() {
+    if (!activeSearch || stopPending) return
+    setStopPending(true)
+    try {
+      await request(`${activeSearch.progressPath}/stop`, {})
+    } catch (problem) {
+      if (problem.status !== 404) {
+        setStopPending(false)
+        setError('Could not send the stop request. Try again.')
+      }
     }
   }
 
@@ -2079,13 +2144,20 @@ export default function App() {
                       <Message user><p>Generate the structured talent market brief.</p></Message>
                       <Message arriving><MarketBriefCard marketBrief={run.market_brief} /></Message>
                     </>}
-                    {busy && (
+                    {activeSearch && (
+                      <Message arriving>
+                        <SearchProgressCard
+                          progress={searchProgress} similar={searchingSimilar}
+                          stopPending={stopPending} onStop={stopActiveSearch}
+                        />
+                      </Message>
+                    )}
+                    {busy && !activeSearch && (
                       <p className="waiting" role="status">
                         <span aria-hidden="true" />
                         {briefing ? 'Drafting and validating the market brief…'
                           : analyzing ? 'Analyzing postings across demand, pay, and skills…'
-                            : searchingSimilar ? 'Refining search from your attached jobs and fetching similar roles…'
-                              : 'Searching and evaluating job postings until target is met…'}
+                            : 'Scout is working…'}
                       </p>
                     )}
                     {error && <p className="inline-error" role="alert"><CircleAlert size={18} aria-hidden="true" />{error}</p>}
